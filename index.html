@@ -29,7 +29,7 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:10px;background:var
 #hero :focus-visible{outline-color:#fff}
 #hero button{background:#0003;color:#fff}
 .nav{display:flex;align-items:center;gap:6px}
-.nav h1{flex:1;margin:0;font-size:21px;font-weight:900;text-align:center;line-height:1.2}
+.nav .mt{flex:1;min-width:0;text-align:center}.nav #now{min-height:40px;min-width:0;margin:6px auto 0;padding:0 16px;background:#ffdb4d;color:#241614;font-weight:700;border-radius:20px}.nav #now[hidden]{display:none}.nav h1{margin:0;font-size:21px;font-weight:900;text-align:center;line-height:1.2}
 .nav button{min-width:58px;min-height:58px;padding:0;display:grid;place-items:center}.nav svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .nav .txt{padding:0 12px}
 .stage{display:grid;gap:16px;align-items:center}
@@ -56,7 +56,7 @@ h2{font-size:20px;font-weight:900;margin:0 0 12px;line-height:1.25}
 .day.l2{background:color-mix(in srgb,var(--run) 34%,var(--bg))}
 .day.l3{background:light-dark(#b93f28,#a53a26);color:#fff}.day.l3 i{color:#fff}
 .day.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
-.day.now span{font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.day.now{background:#ffdb4d;color:#241614}.day.now span{font-weight:900}.day.now i{color:#23509a}.day.now .pk{color:#5c4a45}
 .wd{text-align:center;font-size:13px;color:var(--mute)}
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:10px}
 .key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
@@ -177,7 +177,7 @@ dialog{width:640px;height:fit-content;max-height:88vh;margin:auto;border-radius:
 <div id="gate"></div>
 <div id="state" role="status" hidden><div class="w"></div></div>
 <header id="hero"><div class="w">
- <div class="nav"><button id="prev" data-act="step" data-v="-1" aria-label="이전"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><h1 id="ttl"></h1><button id="next" data-act="step" data-v="1" aria-label="다음"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+ <div class="nav"><button id="prev" data-act="step" data-v="-1" aria-label="이전"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div class="mt"><h1 id="ttl"></h1><button id="now" data-act="now" hidden></button></div><button id="next" data-act="step" data-v="1" aria-label="다음"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
  <div class="stage">
   <div class="mid"><b class="n" id="km"></b><span id="cap"></span><div id="bar" aria-hidden="true" hidden><i></i></div></div>
   <div><dl class="figs" id="figs"></dl><div class="race" id="aim" hidden></div></div>
@@ -433,7 +433,8 @@ function render(){if(!db)return;const cmp=S.tab==='compete';if(cmp)gbar(0,0);
  document.body.dataset.tab=S.tab;$('main').innerHTML=h;$('km').innerHTML=`${km(x.km)}<small>${S.tab==='race'?'회':'km'}</small>`;gbar(c,g);
  const fs=num(goals.full);$('aim').hidden=!/today|race/.test(S.tab)||!fs&&!goals.aim;$('aim').innerHTML=`<span>${E(goals.aim||'풀코스 목표')}${fs?', 풀코스 '+hms(fs):''}</span>${fs?`<b class="n">${aimPace(fs)}/km</b>`:''}`;
  tabs()}
-function tabs(){for(const b of document.querySelectorAll('#tabs [data-act=tab]'))b.dataset.v===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');const b=document.querySelector('#tabs [data-v=compete]');b.querySelector('.new')?.remove();if(pend.length)b.insertAdjacentHTML('beforeend',`<span class="new" aria-label="가입 신청">${pend.length}</span>`)}
+const away=()=>S.tab==='today'?S.day!==today()&&'오늘로 돌아가기':S.tab==='month'?S.month!==today().slice(0,7)&&'이번 달로 돌아가기':S.tab==='year'?S.year!==+today().slice(0,4)&&'올해로 돌아가기':S.tab==='race'?S.ry!==+today().slice(0,4)&&'올해로 돌아가기':adm()&&S.c.v==='run'?S.td!==today()&&'오늘로 돌아가기':S.c.k!==curK(S.c.p)&&({day:'오늘로',week:'이번 주로',month:'이번 달로',year:'올해로'}[S.c.p]+' 돌아가기');
+function tabs(){const w=away();$('now').hidden=!w;$('now').textContent=w||'';for(const b of document.querySelectorAll('#tabs [data-act=tab]'))b.dataset.v===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');const b=document.querySelector('#tabs [data-v=compete]');b.querySelector('.new')?.remove();if(pend.length)b.insertAdjacentHTML('beforeend',`<span class="new" aria-label="가입 신청">${pend.length}</span>`)}
 function go(t){S.tab=t;try{history.replaceState(null,'','#'+t)}catch{}render();scrollTo(0,0)}
 /* 대회 기록: races에 따로 두고, 달린 거리는 logs/race-<id> 하나로만 더한다. 회원에게는 보이지 않는다 */
 const DIST={'5k':['5km',5],'10k':['10km',10],half:['하프',21.0975],full:['풀코스',42.195],etc:['기타',0]},DK=Object.keys(DIST);
@@ -617,7 +618,7 @@ const act={
  rdel:async t=>{const v=getR(t.dataset.id);if(!v)return;const old={...v,logs:[...v.logs]};v.logs=v.logs.filter(x=>x.id!==t.dataset.v);t.disabled=true;try{await saveRival(v);toast('기록을 지웠어요.',()=>saveRival(old).catch(x=>toast(why(x))))}catch(x){t.disabled=false;toast(why(x))}},
  tab:t=>{if(t.dataset.v==='today')S.day=today();if(t.dataset.v==='month')S.month=S.day.slice(0,7);if(t.dataset.v==='compete'&&S.tab!=='compete')S.c.k=curK(S.c.p);if(t.dataset.v==='race'&&S.tab!=='race')S.ry=+today().slice(0,4);if(t.dataset.v==='year')S.year=+(S.tab==='month'?S.month:S.day).slice(0,4);go(t.dataset.v)},
  step:t=>{const n=+t.dataset.v;if(S.tab==='today')S.day=shift(S.day,n);else if(S.tab==='month'){const[y,m]=S.month.split('-').map(Number);S.month=iso(new Date(y,m-1+n,1)).slice(0,7)}else if(S.tab==='compete'&&adm()&&S.c.v==='run'){S.td=shift(S.td,n);if(S.td>today())S.td=today()}else if(S.tab==='compete'){const c=S.c,Y=new Date().getFullYear();if(c.p==='day')c.k=shift(c.k,n);else if(c.p==='week')c.k=shift(c.k,7*n);else if(c.p==='month'){const[y,m]=c.k.split('-').map(Number);c.k=iso(new Date(y,m-1+n,1)).slice(0,7)}else c.k=String(+c.k+n);const lo=c.p==='day'?Y-1+'-01-01':c.p==='week'?shift(monday(today()),-77):c.p==='month'?Y-1+'-01':String(Y-1),hi=curK(c.p);if(c.k<lo){c.k=lo;toast('순위는 여기까지만 볼 수 있어요.')}if(c.k>hi)c.k=hi}else if(S.tab==='race')S.ry+=n;else S.year+=n;render()},
- day:t=>{S.day=t.dataset.v;S.tab==='today'?render():go('today')},now:()=>{S.day=today();render()},mon:t=>{S.month=t.dataset.v;go('month')},
+ day:t=>{S.day=t.dataset.v;S.tab==='today'?render():go('today')},now:()=>{const t=today(),y=+t.slice(0,4);if(S.tab==='today')S.day=t;else if(S.tab==='month')S.month=t.slice(0,7);else if(S.tab==='year')S.year=y;else if(S.tab==='race')S.ry=y;else if(adm()&&S.c.v==='run')S.td=t;else S.c.k=curK(S.c.p);render()},mon:t=>{S.month=t.dataset.v;go('month')},
  run:()=>open_({mode:'run',drafts:[newRun(S.day)]}),str:()=>open_({mode:'strength',drafts:[newStr(S.day)]}),
  garmin:()=>{open_({mode:'garmin',day:S.day>today()?today():S.day,drafts:[],msg:''});},
  file:()=>$('shot').click(),stop:()=>ctl?.abort(),close:close_,csv,backup,restore:()=>$('bak').click(),
