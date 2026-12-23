@@ -1,4 +1,4 @@
-/* 마이런 저장소 연결: 로그인, 내 기록, 회원 목록 */
+/* My RUN 저장소 연결: 로그인, 내 기록, 회원 목록 */
 window.RW=(()=>{
 const C=window.RW_CONFIG||{},LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 let token=LS.get('rw-token'),me=null,since=null,ver=null,timer,pulling=null,gone=false;
@@ -32,16 +32,16 @@ const MSG={wrong:l=>'이름이나 비밀번호가 맞지 않아요.'+(l.left&&l.
 const say=r=>MSG[r.error]?.(r)||'처리하지 못했어요. 잠시 뒤 다시 해 주세요.';
 const G=()=>document.getElementById('gate');
 const pinBox=(id,label,auto)=>`<label>${label}<input id="${id}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="${auto}" required></label>`;
-function gate(join){const g=G();g.hidden=false;g.innerHTML=`<div class="gb"><h1>마이런</h1><form novalidate><div class="gs"><button type="button" aria-pressed="${!join}" data-g="0">로그인</button><button type="button" aria-pressed="${!!join}" data-g="1">처음 가입</button></div>
+function gate(join){const g=G();g.hidden=false;g.innerHTML=`<div class="gb"><h1>My RUN</h1><form novalidate><div class="gs"><button type="button" aria-pressed="${!join}" data-g="0">로그인</button><button type="button" aria-pressed="${!!join}" data-g="1">처음 가입</button></div>
  <label>이름<input id="gn" maxlength="20" autocomplete="username" required></label>${pinBox('gp','비밀번호 (숫자 네 자리)',join?'new-password':'current-password')}${join?pinBox('gq','비밀번호 한 번 더','new-password'):''}<p id="gm" role="alert"></p><button class="go">${join?'가입 신청':'로그인'}</button>${join?'<p class="gh">운영자가 승인하면 쓸 수 있어요. 이름, 달린 날짜와 거리, 시간, 보강한 날은 모든 회원에게 보여요. 심박, 메모, 대회 기록은 다른 회원에게 보이지 않고, 운영자는 백업 파일로 볼 수 있어요.</p>':''}</form></div>`;
  const $=i=>document.getElementById(i),m=t=>$('gm').textContent=t;g.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const n=$('gn').value;gate(b.dataset.g==='1');$('gn').value=n});
  g.querySelector('form').onsubmit=async e=>{e.preventDefault();const n=$('gn').value.trim(),p=$('gp').value,b=g.querySelector('.go');if(!n)return m('이름을 넣어 주세요.');if(!/^\d{4}$/.test(p))return m(MSG.pin_format());if(join&&p!==$('gq').value)return m('비밀번호 두 개가 서로 달라요.');b.disabled=true;m('');
   try{const r=await rpc(join?'join':'login',{p_name:n,p_pin:p});if(r.error){m(say(r));b.disabled=false;return}token=r.token;LS.set('rw-token',token);enter()}catch{m('연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요.');b.disabled=false}}}
-function wait(name){const g=G();g.hidden=false;g.innerHTML=`<div class="gb"><h1>마이런</h1><h2></h2><p>운영자에게 가입했다고 알려 주세요. 승인되면 이 화면이 저절로 바뀌어요.</p><button class="go" id="gr">다시 확인</button><button id="gx">다른 이름으로 들어가기</button></div>`;g.querySelector('h2').textContent=name+'님, 승인을 기다리고 있어요.';document.getElementById('gr').onclick=enter;document.getElementById('gx').onclick=logout;clearTimeout(timer);timer=setTimeout(enter,30000)}
+function wait(name){const g=G();g.hidden=false;g.innerHTML=`<div class="gb"><h1>My RUN</h1><h2></h2><p>운영자에게 가입했다고 알려 주세요. 승인되면 이 화면이 저절로 바뀌어요.</p><button class="go" id="gr">다시 확인</button><button id="gx">다른 이름으로 들어가기</button></div>`;g.querySelector('h2').textContent=name+'님, 승인을 기다리고 있어요.';document.getElementById('gr').onclick=enter;document.getElementById('gx').onclick=logout;clearTimeout(timer);timer=setTimeout(enter,30000)}
 let done;const ready=new Promise(r=>done=r);
-async function enter(){clearTimeout(timer);let r;try{r=await pull()}catch{const g=G();g.hidden=false;g.innerHTML='<div class="gb"><h1>마이런</h1><p>연결하지 못했어요. 인터넷을 확인해 주세요.</p><button class="go" id="gr">다시 연결</button></div>';document.getElementById('gr').onclick=enter;return}
+async function enter(){clearTimeout(timer);let r;try{r=await pull()}catch{const g=G();g.hidden=false;g.innerHTML='<div class="gb"><h1>My RUN</h1><p>연결하지 못했어요. 인터넷을 확인해 주세요.</p><button class="go" id="gr">다시 연결</button></div>';document.getElementById('gr').onclick=enter;return}
  if(r.status==='ok'){G().hidden=true;G().innerHTML='';tick();return done()}if(r.status==='pending')return wait(r.name);token=null;LS.set('rw-token',null);gate()}
 async function logout(){try{await call('logout')}catch{}LS.set('rw-token',null);location.reload()}
 document.addEventListener('DOMContentLoaded',()=>{if(/KAKAOTALK/i.test(navigator.userAgent))location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);
- if(!C.url){G().hidden=false;G().innerHTML='<div class="gb"><h1>마이런</h1><p>아직 준비 중이에요.</p></div>';return}token?enter():gate()});
+ if(!C.url){G().hidden=false;G().innerHTML='<div class="gb"><h1>My RUN</h1><p>아직 준비 중이에요.</p></div>';return}token?enter():gate()});
 return{ready,db,dl,call,say,logout,newId,get me(){return me},async refresh(){await pulling?.catch(()=>{});ver=null;return pull()},onCrew:f=>{crewSubs.add(f);if(crew)f(crew)},once:f=>onceSubs.add(f),onError:f=>errSubs.add(f)}})();

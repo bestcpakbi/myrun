@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>마이런</title>
+<title>My RUN</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#b93f28">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="description" content="함께 달리고 기록하는 마이런">
-<meta property="og:title" content="마이런">
+<meta name="description" content="함께 달리고 기록하는 My RUN">
+<meta property="og:title" content="My RUN">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
@@ -161,7 +161,7 @@ input,select,textarea{display:block;width:100%;min-height:46px;border:1px solid 
 /* PC: 왼쪽 메뉴, 두 칸 본문, 가운데 뜨는 입력창 */
 @media(min-width:1000px){
 body{padding:0 0 48px 208px}.w{max-width:1240px;padding-inline:32px}
-#tabs{inset:0 auto 0 0;width:208px;border-top:0;border-right:1px solid var(--line);padding:22px 12px}#tabs::before{content:'마이런';display:block;font-size:23px;font-weight:900;color:light-dark(#b93f28,#ff9a82);padding:0 12px 18px}
+#tabs{inset:0 auto 0 0;width:208px;border-top:0;border-right:1px solid var(--line);padding:22px 12px}#tabs::before{content:'My RUN';display:block;font-size:23px;font-weight:900;color:light-dark(#b93f28,#ff9a82);padding:0 12px 18px}
 #tabs div{grid-template-columns:1fr;padding:0;gap:4px}#tabs button{flex-direction:row;gap:12px;font-size:17px;padding:10px 14px;min-height:50px}#tabs button:not([aria-current]):hover{background:var(--soft)}#tabs .new{position:static;margin-left:auto;min-width:24px;line-height:24px}
 #hero{padding-block:14px 20px}.nav{justify-content:center;gap:16px}.nav h1{flex:0 1 330px;font-size:24px}.stage{grid-template-columns:minmax(260px,1fr) 1.6fr}.mid b{font-size:80px}.figs{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:12px}.figs dt{font-size:15px}
 #main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:repeat(9,auto) 1fr;column-gap:44px;align-items:start}#main>*{grid-column:1}#main>.add{grid-column:1/-1}
@@ -365,7 +365,7 @@ const crewTxt=(K,a)=>[`${perT(K)} 달리기 결산`,'',...a.slice(0,50).map((p,i
 /* SNS 이미지: 피드 1080x1350, 스토리 1080x1920 */
 function sns(H,d,sub){const F='"Noto Sans KR","Apple SD Gothic Neo",sans-serif',N='"Barlow Condensed",'+F,c=document.createElement('canvas');c.width=1080;c.height=H;const g=c.getContext('2d'),T=(t,x,y,f,col='#fff',al='left',mw=940)=>{g.font=f;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y,mw)},
  box=(x,y,w,h,q,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,q);g.fill()},big=(v,u,x,y,z,mw,col='#fff')=>{g.font=`700 ${z}px ${N}`;const w=Math.min(mw,g.measureText(v).width);T(v,x,y,`700 ${z}px ${N}`,col,'left',mw);if(u)T(u,x+w+z*.06,y,`700 ${Math.round(z*.32)}px ${N}`,col)};
- g.fillStyle='#b93f28';g.fillRect(0,0,1080,H);const t=H>1500?210:70;T(perT(d)+' 결산',70,t+40,'700 42px '+F);T(sub,1010,t+40,'500 36px '+F,'#ffe3dc','right',400);T('마이런',540,H-(H>1500?190:46),'900 34px '+F,'#ffe3dc','center');
+ g.fillStyle='#b93f28';g.fillRect(0,0,1080,H);const t=H>1500?210:70;T(perT(d)+' 결산',70,t+40,'700 42px '+F);T(sub,1010,t+40,'500 36px '+F,'#ffe3dc','right',400);T('My RUN',540,H-(H>1500?190:46),'900 34px '+F,'#ffe3dc','center');
  return{F,N,g,T,box,big,t,b:H-(H>1500?270:110),end:()=>new Promise(q=>c.toBlob(q,'image/png'))}}
 async function crewImgs(K,all,H){await fonts();const Y=isY(K),a=all.slice(0,50),per=H>1500?12:9,n=Math.ceil(a.length/per),out=[],ran=all.filter(p=>p.n).length;
  for(let k=0;k<n;k++){const L=a.slice(k*per,k*per+per),{F,N,T,box,big,t,b,end}=sns(H,K,n>1?`${k+1}/${n}`:''),X=Y?[720,1000]:[555,775,1000];
@@ -577,7 +577,7 @@ $('frm').onsubmit=async e=>{e.preventDefault();const s=sheet;if(!s||busy||s.mode
 $('frm').addEventListener('input',e=>{const t=e.target,d=sheet?.drafts[t.dataset.i];if(!d)return;const o=t.dataset.j!=null?d.items[t.dataset.j]:d;o[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;psum();});
 $('frm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault()});
 async function allLogs(){const all=new Map;for(let y=new Date().getFullYear()+1,miss=0;miss<6;y--){const q=await db.collection('logs').where('year','==',y).get();if(q.empty)miss++;else{miss=0;q.docs.forEach(d=>all.set(d.id,d.data()))}}return all}
-async function backup(){if(!db||!goalsReady||!rivOK||!raceOK)return toast('기록을 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.');try{const logs=await allLogs();await dl.save({filename:'달리기백업_'+today()+'.json',data:JSON.stringify({app:'마이런',v:1,saved:new Date().toISOString(),settings:goals,logs:Object.fromEntries(logs),races:Object.fromEntries(races.map(({id,...b})=>[id,b])),rivals:Object.fromEntries(members.map(({id,...b})=>[id,b]))})});toast(`내 기록 ${logs.size}개, 대회 ${races.length}개와 회원 ${members.length}명의 기록을 백업했어요.`)}
+async function backup(){if(!db||!goalsReady||!rivOK||!raceOK)return toast('기록을 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.');try{const logs=await allLogs();await dl.save({filename:'달리기백업_'+today()+'.json',data:JSON.stringify({app:'My RUN',v:1,saved:new Date().toISOString(),settings:goals,logs:Object.fromEntries(logs),races:Object.fromEntries(races.map(({id,...b})=>[id,b])),rivals:Object.fromEntries(members.map(({id,...b})=>[id,b]))})});toast(`내 기록 ${logs.size}개, 대회 ${races.length}개와 회원 ${members.length}명의 기록을 백업했어요.`)}
  catch(e){if(e?.code!=='declined')toast('백업 파일을 만들지 못했어요. 컴퓨터 브라우저에서 다시 해 보세요.')}}
 $('bak').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let b;try{b=JSON.parse(await f.text())}catch{}const ob=v=>v&&typeof v==='object'&&!Array.isArray(v),idOK=k=>/^[\w.~:@+-]{1,100}$/.test(k)&&k!=='.'&&k!=='..';
  if(!ob(b)||!ob(b.logs)||b.v!==1)return toast('이 앱의 백업 파일이 아니에요.');if(!db||!goalsReady||!rivOK||!raceOK)return toast('기록을 불러오는 중이에요. 잠시 뒤 다시 해 주세요.');toast('복원하고 있어요. 화면을 닫지 마세요.');let n=0;
@@ -603,14 +603,14 @@ const act={
  mok1:async t=>{t.disabled=true;try{await RW.call('admin',{p_act:'approve',p_member:t.dataset.id});await fresh();toast('승인했어요. 이제 기록을 올릴 수 있어요.')}catch(x){t.disabled=false;toast(why(x))}},
  mno:async t=>{t.disabled=true;try{await RW.call('admin',{p_act:'reject',p_member:t.dataset.id});await fresh();toast('가입 신청을 거절했어요.')}catch(x){t.disabled=false;toast(why(x))}},
  invite:async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);toast('주소를 복사했어요. 대화방에 붙여 넣으세요.')}catch{toast(u)}},
- bakall:async()=>{try{const b=await RW.call('backup',{},60000);await dl.save({filename:'마이런_전체백업_'+today()+'.json',data:JSON.stringify({app:'마이런',kind:'all',saved:new Date().toISOString(),...b})});toast(`회원 ${b.members.length}명의 기록을 백업했어요.`)}catch(x){toast('백업 파일을 만들지 못했어요. 잠시 뒤 다시 해 보세요.')}},
+ bakall:async()=>{try{const b=await RW.call('backup',{},60000);await dl.save({filename:'MyRUN_전체백업_'+today()+'.json',data:JSON.stringify({app:'My RUN',kind:'all',saved:new Date().toISOString(),...b})});toast(`회원 ${b.members.length}명의 기록을 백업했어요.`)}catch(x){toast('백업 파일을 만들지 못했어요. 잠시 뒤 다시 해 보세요.')}},
  plan:()=>open_({mode:'plan',drafts:[{daily:dailyOn(),items:DW.map(i=>({kind:goals.plan?.[i]?.kind||'이지',km:Z(goals.plan?.[i]?.km)||''}))}]}),
  prun:()=>{const p=planOf(S.day);open_({mode:'run',drafts:[{...newRun(S.day),kind:p.kind,km:p.km}]})},
  tick:t=>{const n=t.dataset.v;openPick=false;tick(o=>{o.set.has(n)?o.set.delete(n):o.set.add(n)})},pick:t=>{const n=t.dataset.v;openPick=!!t.closest('details');tick((o,q)=>{if(o.picks.has(n)){o.picks.delete(n);return}if(o.picks.size>=q){toast(`${q}개를 모두 골랐어요. 바꾸려면 고른 운동을 먼저 빼 주세요.`);if(!o.busy)delete ck[S.day];return false}o.picks.add(n)})},same:()=>{const l=lastPick(S.day);if(l)tick((o,q)=>{for(const n of l.picks||l.items.map(i=>i.name))if(o.picks.size<q&&allChecks().some(i=>i.name===n))o.picks.add(n)})},
  checks:()=>open_({mode:'checks',drafts:[{items:allChecks().map(i=>({...i,days:[...(i.days||[])]})),count:num(goals.count)||4}]}),
  digest:()=>{open_({mode:'digest',h:1350,day:S.tab==='year'?String(S.year):S.month,all:rivals.length>0,drafts:[{text:''}]});makeDig()},dall:t=>{sheet.all=t.dataset.v==='1';makeDig()},dsize:t=>{sheet.h=+t.dataset.v;makeDig()},
  dcopy:async()=>{const t=$('f0-text');try{await navigator.clipboard.writeText(t.value);toast('글을 복사했어요. 모임 대화방에 붙여 넣으세요.')}catch{t.focus();t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}toast(ok?'글을 복사했어요. 모임 대화방에 붙여 넣으세요.':'복사가 막혀 있어요. 선택된 글을 길게 눌러 복사하세요.')}},
- dsave:async t=>{if(!digBlobs.length||!dl)return;t.disabled=true;const d=sheet.day,B=digBlobs;try{for(const[i,b]of B.entries())await dl.save({filename:`마이런_${d}${B.length>1?'_'+(i+1):''}.png`,data:b});toast('이미지를 저장했어요.')}catch(e){if(e?.code!=='declined')toast('이 화면에서는 이미지를 저장할 수 없어요. 이미지를 길게 누르거나 화면을 캡처하세요.')}t.disabled=false},
+ dsave:async t=>{if(!digBlobs.length||!dl)return;t.disabled=true;const d=sheet.day,B=digBlobs;try{for(const[i,b]of B.entries())await dl.save({filename:`MyRUN_${d}${B.length>1?'_'+(i+1):''}.png`,data:b});toast('이미지를 저장했어요.')}catch(e){if(e?.code!=='declined')toast('이 화면에서는 이미지를 저장할 수 없어요. 이미지를 길게 누르거나 화면을 캡처하세요.')}t.disabled=false},
  cp:t=>{S.c.p=t.dataset.v;if(S.c.p==='day')S.c.m='km';S.c.k=curK(S.c.p);render()},cm:t=>{S.c.m=t.dataset.v;render()},opp:t=>{S.c.o=t.dataset.v;render()},
  redit:t=>{const v=getR(t.dataset.id);if(v)open_({mode:'rival',id:v.id,drafts:[{name:v.name}]})},
  rrun:t=>{if(getR(t.dataset.id))open_({mode:'run',rv:t.dataset.id,drafts:[newRun(today())]})},rshot:t=>{if(!getR(t.dataset.id))return;open_({mode:'garmin',rv:t.dataset.id,day:today(),drafts:[],msg:''})},
